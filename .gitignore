@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.env*
+/hasil*/
+/demo*/
+/out/
+*.zip
+*.mp4
+*.wav
+*.onnx
+.DS_Store
