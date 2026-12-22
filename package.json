@@ -1,0 +1,18 @@
+{
+  "name":"video-properti-id",
+  "version":"1.0.0",
+  "private":true,
+  "scripts":{
+    "voice":"python scripts/voice.py",
+    "align":"python scripts/align.py",
+    "mix":"python scripts/mix.py",
+    "layers":"esbuild scripts/layers.jsx --bundle --minify --outfile=build/layers.js && python scripts/capture.py",
+    "compose":"npm run mix && npm run layers",
+    "check":"node scripts/render.cjs test",
+    "render":"bash scripts/render.sh",
+    "qa":"python scripts/qa.py",
+    "studio":"remotion studio scripts/index.jsx --public-dir=build/public",
+    "remotion":"remotion render scripts/index.jsx Properti build/Studio.mp4 --public-dir=build/public --concurrency=3 --crf=17"
+  },
+  "dependencies":{"@remotion/cli":"4.0.550","@napi-rs/canvas":"1.2.1","remotion":"4.0.550","react":"19.3.1","react-dom":"19.3.1","esbuild":"0.28.1"}
+}

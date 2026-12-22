@@ -1,0 +1,624 @@
+[
+ [
+  {
+   "word": "Transfer",
+   "start": 0,
+   "line": 0
+  },
+  {
+   "word": "de",
+   "start": 0.44,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 0.66,
+   "line": 0
+  },
+  {
+   "word": "dulu,",
+   "start": 0.78,
+   "line": 0
+  },
+  {
+   "word": "ya.",
+   "start": 1.36,
+   "line": 0
+  },
+  {
+   "word": "Suratnya",
+   "start": 1.88,
+   "line": 1
+  },
+  {
+   "word": "menyusul.",
+   "start": 2.34,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Kamu",
+   "start": 0.043,
+   "line": 0
+  },
+  {
+   "word": "berani?",
+   "start": 0.383,
+   "line": 0
+  }
+ ],
+ [
+  {
+   "word": "Sebelum",
+   "start": 0.135,
+   "line": 0
+  },
+  {
+   "word": "bayar",
+   "start": 0.515,
+   "line": 0
+  },
+  {
+   "word": "de",
+   "start": 0.915,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 1.035,
+   "line": 0
+  },
+  {
+   "word": "rumah",
+   "start": 1.195,
+   "line": 0
+  },
+  {
+   "word": "bekas,",
+   "start": 1.375,
+   "line": 0
+  },
+  {
+   "word": "cek",
+   "start": 2.255,
+   "line": 1
+  },
+  {
+   "word": "lima",
+   "start": 2.475,
+   "line": 1
+  },
+  {
+   "word": "hal",
+   "start": 2.755,
+   "line": 1
+  },
+  {
+   "word": "ini.",
+   "start": 2.975,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Satu,",
+   "start": 0.157,
+   "line": 0
+  },
+  {
+   "word": "cocokkan",
+   "start": 0.897,
+   "line": 0
+  },
+  {
+   "word": "nama",
+   "start": 1.437,
+   "line": 0
+  },
+  {
+   "word": "di",
+   "start": 1.737,
+   "line": 0
+  },
+  {
+   "word": "ka",
+   "start": 1.917,
+   "line": 0
+  },
+  {
+   "word": "te",
+   "start": 2.137,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 2.237,
+   "line": 0
+  },
+  {
+   "word": "penjual",
+   "start": 2.337,
+   "line": 0
+  },
+  {
+   "word": "dengan",
+   "start": 2.877,
+   "line": 1
+  },
+  {
+   "word": "sertifikat.",
+   "start": 3.177,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Kalau",
+   "start": 0,
+   "line": 0
+  },
+  {
+   "word": "diwakilkan,",
+   "start": 0.24,
+   "line": 0
+  },
+  {
+   "word": "periksa",
+   "start": 1.4,
+   "line": 1
+  },
+  {
+   "word": "surat",
+   "start": 1.76,
+   "line": 1
+  },
+  {
+   "word": "kuasanya.",
+   "start": 2.18,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Dua,",
+   "start": 0.047,
+   "line": 0
+  },
+  {
+   "word": "cek",
+   "start": 0.687,
+   "line": 0
+  },
+  {
+   "word": "langsung",
+   "start": 0.887,
+   "line": 0
+  },
+  {
+   "word": "letak",
+   "start": 1.167,
+   "line": 1
+  },
+  {
+   "word": "dan",
+   "start": 1.467,
+   "line": 1
+  },
+  {
+   "word": "batas",
+   "start": 1.727,
+   "line": 1
+  },
+  {
+   "word": "tanahnya.",
+   "start": 2.107,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Peta",
+   "start": 0.012,
+   "line": 0
+  },
+  {
+   "word": "Bumi",
+   "start": 0.272,
+   "line": 0
+  },
+  {
+   "word": "bisa",
+   "start": 0.592,
+   "line": 0
+  },
+  {
+   "word": "bantu",
+   "start": 0.932,
+   "line": 0
+  },
+  {
+   "word": "lihat",
+   "start": 1.312,
+   "line": 1
+  },
+  {
+   "word": "lokasinya.",
+   "start": 1.572,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Tiga,",
+   "start": 0.013,
+   "line": 0
+  },
+  {
+   "word": "minta",
+   "start": 0.833,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 1.053,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 1.273,
+   "line": 0
+  },
+  {
+   "word": "a",
+   "start": 1.373,
+   "line": 0
+  },
+  {
+   "word": "te",
+   "start": 1.513,
+   "line": 0
+  },
+  {
+   "word": "membantu",
+   "start": 1.633,
+   "line": 1
+  },
+  {
+   "word": "cek",
+   "start": 2.133,
+   "line": 1
+  },
+  {
+   "word": "sertifikatnya.",
+   "start": 2.493,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Ada",
+   "start": 0,
+   "line": 0
+  },
+  {
+   "word": "blokir",
+   "start": 0.24,
+   "line": 0
+  },
+  {
+   "word": "atau",
+   "start": 0.72,
+   "line": 0
+  },
+  {
+   "word": "hak",
+   "start": 0.92,
+   "line": 1
+  },
+  {
+   "word": "tanggungan?",
+   "start": 1.14,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Kalau",
+   "start": 0.031,
+   "line": 0
+  },
+  {
+   "word": "ada,",
+   "start": 0.271,
+   "line": 0
+  },
+  {
+   "word": "tanyakan",
+   "start": 1.191,
+   "line": 0
+  },
+  {
+   "word": "dulu",
+   "start": 1.611,
+   "line": 0
+  },
+  {
+   "word": "cara",
+   "start": 1.911,
+   "line": 1
+  },
+  {
+   "word": "penyelesaiannya.",
+   "start": 2.191,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Empat,",
+   "start": 0.052,
+   "line": 0
+  },
+  {
+   "word": "periksa",
+   "start": 0.852,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 1.232,
+   "line": 0
+  },
+  {
+   "word": "be",
+   "start": 1.432,
+   "line": 0
+  },
+  {
+   "word": "ge,",
+   "start": 1.552,
+   "line": 0
+  },
+  {
+   "word": "atau",
+   "start": 2.332,
+   "line": 0
+  },
+  {
+   "word": "i",
+   "start": 2.592,
+   "line": 1
+  },
+  {
+   "word": "em",
+   "start": 2.812,
+   "line": 1
+  },
+  {
+   "word": "be",
+   "start": 2.932,
+   "line": 1
+  },
+  {
+   "word": "lama",
+   "start": 3.092,
+   "line": 1
+  },
+  {
+   "word": "yang",
+   "start": 3.212,
+   "line": 1
+  },
+  {
+   "word": "masih",
+   "start": 3.512,
+   "line": 1
+  },
+  {
+   "word": "berlaku.",
+   "start": 3.832,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Lima,",
+   "start": 0.075,
+   "line": 0
+  },
+  {
+   "word": "minta",
+   "start": 0.855,
+   "line": 0
+  },
+  {
+   "word": "bukti",
+   "start": 1.155,
+   "line": 0
+  },
+  {
+   "word": "bayar",
+   "start": 1.515,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 1.895,
+   "line": 0
+  },
+  {
+   "word": "be",
+   "start": 2.055,
+   "line": 0
+  },
+  {
+   "word": "be",
+   "start": 2.255,
+   "line": 0
+  },
+  {
+   "word": "beberapa",
+   "start": 2.415,
+   "line": 1
+  },
+  {
+   "word": "tahun",
+   "start": 2.815,
+   "line": 1
+  },
+  {
+   "word": "terakhir.",
+   "start": 3.215,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Nah,",
+   "start": 0,
+   "line": 0
+  },
+  {
+   "word": "kalau",
+   "start": 0.56,
+   "line": 0
+  },
+  {
+   "word": "ka",
+   "start": 0.84,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 1.04,
+   "line": 0
+  },
+  {
+   "word": "er",
+   "start": 1.2,
+   "line": 0
+  },
+  {
+   "word": "kamu",
+   "start": 1.38,
+   "line": 0
+  },
+  {
+   "word": "ditolak,",
+   "start": 1.64,
+   "line": 0
+  }
+ ],
+ [
+  {
+   "word": "de",
+   "start": 0.102,
+   "line": 0
+  },
+  {
+   "word": "pe",
+   "start": 0.162,
+   "line": 0
+  },
+  {
+   "word": "nya",
+   "start": 0.282,
+   "line": 0
+  },
+  {
+   "word": "kembali",
+   "start": 0.462,
+   "line": 0
+  },
+  {
+   "word": "atau",
+   "start": 0.822,
+   "line": 0
+  },
+  {
+   "word": "hangus?",
+   "start": 1.082,
+   "line": 0
+  }
+ ],
+ [
+  {
+   "word": "Sepakati",
+   "start": 0.12,
+   "line": 0
+  },
+  {
+   "word": "dulu",
+   "start": 0.64,
+   "line": 0
+  },
+  {
+   "word": "secara",
+   "start": 0.88,
+   "line": 0
+  },
+  {
+   "word": "tertulis",
+   "start": 1.34,
+   "line": 0
+  },
+  {
+   "word": "sebelum",
+   "start": 2.02,
+   "line": 1
+  },
+  {
+   "word": "transfer.",
+   "start": 2.54,
+   "line": 1
+  }
+ ],
+ [
+  {
+   "word": "Kirim",
+   "start": 0,
+   "line": 0
+  },
+  {
+   "word": "ini",
+   "start": 0.33,
+   "line": 0
+  },
+  {
+   "word": "ke",
+   "start": 0.53,
+   "line": 0
+  },
+  {
+   "word": "teman",
+   "start": 0.69,
+   "line": 0
+  },
+  {
+   "word": "yang",
+   "start": 0.91,
+   "line": 1
+  },
+  {
+   "word": "mau",
+   "start": 1.15,
+   "line": 1
+  },
+  {
+   "word": "bayar",
+   "start": 1.31,
+   "line": 1
+  },
+  {
+   "word": "de",
+   "start": 1.71,
+   "line": 1
+  },
+  {
+   "word": "pe.",
+   "start": 1.85,
+   "line": 1
+  }
+ ]
+]

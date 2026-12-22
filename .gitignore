@@ -1,13 +1,19 @@
+# Model dan dependensi
+.venv/
+node_modules/
 __pycache__/
 *.pyc
-node_modules/
-.venv/
-.env*
-/hasil*/
-/demo*/
-/out/
-*.zip
+.cache/
+models/
+# Aset klien disimpan terpisah
+assets/brand/
+assets/audio/
+.env
+.env.*
+# Hasil render lokal
+build/
+out/
 *.mp4
 *.wav
-*.onnx
+*.zip
 .DS_Store

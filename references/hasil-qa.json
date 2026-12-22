@@ -1,0 +1,21 @@
+{
+  "frames": 1263,
+  "fps": 24,
+  "duration": 52.625,
+  "captions": 16,
+  "highlights": 13,
+  "last_card_s": 49.708333333333336,
+  "max_gap_s": 0.485011,
+  "threshold_dbfs": -40,
+  "audio_lag_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "lufs": -15.2,
+  "true_peak_dbtp": -3.1,
+  "effects": 40
+}

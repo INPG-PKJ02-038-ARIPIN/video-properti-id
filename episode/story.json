@@ -1,0 +1,434 @@
+{
+  "title": "5 hal sebelum bayar DP rumah bekas",
+  "voice": "F3",
+  "fps": 24,
+  "shots": [
+    {
+      "sub": [
+        "“Transfer DP dulu, ya.",
+        "Suratnya menyusul.”"
+      ],
+      "say": [
+        "Transfer de pe dulu, ya.",
+        "Suratnya menyusul."
+      ],
+      "seed": 1023,
+      "speed": 0.909,
+      "tag": "RUMAH BEKAS",
+      "title": [
+        "DP dulu,",
+        "surat menyusul?"
+      ],
+      "note": "",
+      "image": "seller",
+      "zoom": [
+        1,
+        1.095
+      ],
+      "light": false,
+      "offset": 142,
+      "step": 0
+    },
+    {
+      "sub": [
+        "Kamu berani?"
+      ],
+      "say": [
+        "Kamu berani?"
+      ],
+      "seed": 322,
+      "speed": 0.91,
+      "tag": "SEBELUM BAYAR DP",
+      "title": [
+        "Kamu berani?",
+        ""
+      ],
+      "note": "",
+      "image": "buyer",
+      "zoom": [
+        1.12,
+        1.025
+      ],
+      "light": false,
+      "pause": 0.31,
+      "offset": 105,
+      "step": 0
+    },
+    {
+      "sub": [
+        "Sebelum bayar DP rumah bekas,",
+        "cek lima hal ini."
+      ],
+      "say": [
+        "Sebelum bayar de pe rumah bekas,",
+        "cek lima hal ini."
+      ],
+      "seed": 1069,
+      "speed": 0.909,
+      "tag": "SEBELUM TRANSFER",
+      "title": [
+        "Cek 5 hal ini.",
+        ""
+      ],
+      "note": "Simpan dulu, ya!",
+      "image": "keys",
+      "zoom": [
+        1.01,
+        1.15
+      ],
+      "light": true,
+      "offset": -35,
+      "step": 0
+    },
+    {
+      "sub": [
+        "Satu, cocokkan nama di KTP penjual",
+        "dengan sertifikat."
+      ],
+      "say": [
+        "Satu, cocokkan nama di ka te pe penjual",
+        "dengan sertifikat."
+      ],
+      "seed": 324,
+      "speed": 0.94,
+      "tag": "CEK 01  /  05",
+      "title": [
+        "Identitas penjual",
+        ""
+      ],
+      "note": "Cocokkan namanya",
+      "image": "id",
+      "zoom": [
+        1.05,
+        1.18
+      ],
+      "light": true,
+      "offset": 0,
+      "step": 1,
+      "flash": true
+    },
+    {
+      "sub": [
+        "Kalau diwakilkan,",
+        "periksa surat kuasanya."
+      ],
+      "say": [
+        "Kalau diwakilkan,",
+        "periksa surat kuasanya."
+      ],
+      "seed": 325,
+      "speed": 0.926,
+      "tag": "KALAU DIWAKILKAN",
+      "title": [
+        "Surat kuasa",
+        ""
+      ],
+      "note": "Siapa yang berhak menjual?",
+      "image": "agreement",
+      "zoom": [
+        1.16,
+        1.02
+      ],
+      "light": false,
+      "offset": 0,
+      "step": 1
+    },
+    {
+      "sub": [
+        "Dua, cek langsung",
+        "letak dan batas tanahnya."
+      ],
+      "say": [
+        "Dua, cek langsung",
+        "letak dan batas tanahnya."
+      ],
+      "seed": 326,
+      "speed": 0.935,
+      "tag": "CEK 02  /  05",
+      "title": [
+        "Letak dan batas",
+        "tanah"
+      ],
+      "note": "",
+      "image": "boundary",
+      "zoom": [
+        1.015,
+        1.12
+      ],
+      "light": false,
+      "offset": -88,
+      "step": 2,
+      "flash": true
+    },
+    {
+      "sub": [
+        "Peta BHUMI bisa bantu",
+        "lihat lokasinya."
+      ],
+      "say": [
+        "Peta Bumi bisa bantu",
+        "lihat lokasinya."
+      ],
+      "seed": 327,
+      "speed": 0.928,
+      "tag": "CEK AWAL LOKASI",
+      "title": [
+        "BHUMI ATR/BPN",
+        ""
+      ],
+      "note": "Lihat titiknya",
+      "image": "map",
+      "zoom": [
+        1.08,
+        1.24
+      ],
+      "light": false,
+      "offset": -56,
+      "step": 2,
+      "pin": [
+        0.636,
+        0.57
+      ],
+      "label": "Ilustrasi peta"
+    },
+    {
+      "sub": [
+        "Tiga, minta PPAT",
+        "membantu cek sertifikatnya."
+      ],
+      "say": [
+        "Tiga, minta pe pe a te",
+        "membantu cek sertifikatnya."
+      ],
+      "seed": 328,
+      "speed": 0.918,
+      "tag": "CEK 03  /  05",
+      "title": [
+        "Status sertifikat",
+        ""
+      ],
+      "note": "Pejabat Pembuat Akta Tanah",
+      "image": "ppat",
+      "zoom": [
+        1.01,
+        1.105
+      ],
+      "light": true,
+      "offset": 0,
+      "step": 3,
+      "flash": true
+    },
+    {
+      "sub": [
+        "Ada blokir atau",
+        "hak tanggungan?"
+      ],
+      "say": [
+        "Ada blokir atau",
+        "hak tanggungan?"
+      ],
+      "seed": 1207,
+      "speed": 0.909,
+      "tag": "TANYAKAN KE PPAT",
+      "title": [
+        "Blokir atau",
+        "hak tanggungan?"
+      ],
+      "note": "",
+      "image": "review",
+      "zoom": [
+        1.12,
+        1.025
+      ],
+      "light": false,
+      "pause": 0.345,
+      "offset": 65,
+      "step": 3
+    },
+    {
+      "sub": [
+        "Kalau ada, tanyakan dulu",
+        "cara penyelesaiannya."
+      ],
+      "say": [
+        "Kalau ada, tanyakan dulu",
+        "cara penyelesaiannya."
+      ],
+      "seed": 330,
+      "speed": 0.936,
+      "tag": "KALAU ADA CATATAN",
+      "title": [
+        "Bagaimana",
+        "penyelesaiannya?"
+      ],
+      "note": "",
+      "image": "ask",
+      "zoom": [
+        1.02,
+        1.09
+      ],
+      "light": true,
+      "offset": 70,
+      "step": 3
+    },
+    {
+      "sub": [
+        "Empat, periksa PBG atau",
+        "IMB lama yang masih berlaku."
+      ],
+      "say": [
+        "Empat, periksa pe be ge, atau",
+        "i em be lama yang masih berlaku."
+      ],
+      "seed": 1253,
+      "speed": 0.895,
+      "tag": "CEK 04  /  05",
+      "title": [
+        "Izin bangunan",
+        ""
+      ],
+      "note": "PBG atau IMB yang berlaku",
+      "image": "plan",
+      "zoom": [
+        1.015,
+        1.11
+      ],
+      "light": false,
+      "offset": -48,
+      "step": 4,
+      "flash": true
+    },
+    {
+      "sub": [
+        "Lima, minta bukti bayar PBB",
+        "beberapa tahun terakhir."
+      ],
+      "say": [
+        "Lima, minta bukti bayar pe be be",
+        "beberapa tahun terakhir."
+      ],
+      "seed": 332,
+      "speed": 0.928,
+      "tag": "CEK 05  /  05",
+      "title": [
+        "Bukti bayar PBB",
+        ""
+      ],
+      "note": "Beberapa tahun terakhir",
+      "image": "tax",
+      "zoom": [
+        1.125,
+        1.01
+      ],
+      "light": true,
+      "offset": -75,
+      "step": 5,
+      "flash": true
+    },
+    {
+      "sub": [
+        "Nah, kalau KPR kamu ditolak,"
+      ],
+      "say": [
+        "Nah, kalau ka pe er kamu ditolak,"
+      ],
+      "seed": 333,
+      "speed": 0.934,
+      "tag": "SEBELUM BAYAR DP",
+      "title": [
+        "Kalau KPR",
+        "ditolak?"
+      ],
+      "note": "",
+      "image": "phone",
+      "zoom": [
+        1.025,
+        1.11
+      ],
+      "light": false,
+      "pause": 0.485,
+      "offset": 62,
+      "step": 0
+    },
+    {
+      "sub": [
+        "DP-nya kembali atau hangus?"
+      ],
+      "say": [
+        "de pe nya kembali atau hangus?"
+      ],
+      "seed": 334,
+      "speed": 0.919,
+      "tag": "UANG MUKA",
+      "title": [
+        "Kembali",
+        "atau hangus?"
+      ],
+      "note": "",
+      "image": "return",
+      "zoom": [
+        1.28,
+        1.14
+      ],
+      "light": false,
+      "pause": 0.25,
+      "offset": -99,
+      "step": 0
+    },
+    {
+      "sub": [
+        "Sepakati dulu secara tertulis",
+        "sebelum transfer."
+      ],
+      "say": [
+        "Sepakati dulu secara tertulis",
+        "sebelum transfer."
+      ],
+      "seed": 1345,
+      "speed": 0.909,
+      "tag": "SEPAKATI DULU",
+      "title": [
+        "Buat tertulis.",
+        ""
+      ],
+      "note": "Baru transfer",
+      "image": "sign",
+      "zoom": [
+        1.02,
+        1.13
+      ],
+      "light": true,
+      "pause": 0.38,
+      "offset": -27,
+      "step": 0,
+      "flash": true
+    },
+    {
+      "sub": [
+        "Kirim ini ke teman",
+        "yang mau bayar DP."
+      ],
+      "say": [
+        "Kirim ini ke teman",
+        "yang mau bayar de pe."
+      ],
+      "seed": 336,
+      "speed": 0.943,
+      "tag": "",
+      "title": [
+        "",
+        ""
+      ],
+      "note": "",
+      "image": "end",
+      "zoom": [
+        1,
+        1
+      ],
+      "light": false,
+      "offset": 0,
+      "step": 0
+    }
+  ],
+  "musicEdit": "omahku-60"
+}
