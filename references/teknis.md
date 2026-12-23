@@ -28,7 +28,7 @@ Jalankan perintah dari direktori yang memuat package.json dan SKILL.md. Semua wa
 | Kolom | Aturan |
 |---|---|
 | sub dan say | Satu atau dua baris teks dengan jumlah yang sama. Pisahkan pada batas frasa. Editor mengendalikan ejaan melalui sub |
-| speed | Faktor kecepatan OmniVoice. Seed lama diabaikan. |
+| speed | Kecepatan OmniVoice dan Supertonic. Seed hanya untuk Supertonic. VoxCPM2 menggunakan tempo model. |
 | tag, title, note | Label, array dua judul dan catatan opsional. Isi string kosong jika tidak diperlukan. Hindari pemenggalan nama atau istilah resmi |
 | image | Nama JPG tanpa ekstensi. Jangan gunakan nama lapisan head, text, note atau button. Khusus entri terakhir gunakan end. Tidak diperlukan end.jpg |
 | zoom dan offset | Pasangan pembesaran awal dan akhir. Angka 1 berarti seluruh bidang. Offset positif menggeser foto ke bawah dalam satuan desain. Tinjau kedua ujung gerak |
@@ -40,13 +40,13 @@ Jalankan perintah dari direktori yang memuat package.json dan SKILL.md. Semua wa
 
 ## Narasi dan sinkronisasi
 
-1. `scripts/voice.py` mengirim suara dan transkrip ke OmniVoice /_clone_fn. WAV mono PCM16 44,1 kHz mengikuti nomor adegan. Gunakan `npm run voice -- 3` untuk baris ketiga.
+1. `scripts/voice.py` mencoba OmniVoice /_clone_fn lalu VoxCPM2 /generate dengan referensi yang sama. Cadangan terakhir Supertonic 3 memakai F3 lokal. WAV mono PCM16 44,1 kHz mengikuti nomor adegan. Gunakan `npm run voice -- 3` untuk baris ketiga.
 2. `scripts/speech.py` menyiapkan PCM 16 bit mono 44.100 Hz. Filter lolos tinggi 78 Hz, penyamaan level, pengendali desis di atas 4,6 kHz dan pembatas halus menjaga warna suara. Bagian aktif dideteksi pada amplitudo 0,01. Jeda internal lebih dari 0,19 detik dipendekkan menjadi 0,17 dengan silang sekitar 10 ms di bagian hening. Tepi klip mempertahankan 50 ms awal dan 80 ms akhir. Nilai ini diperhitungkan dalam jeda sehingga tidak terjadi tambahan diam setiap sambungan.
 3. `scripts/align.py` membaca hasil pemangkasan yang sama, mengambil sampel ulang pada 16 kHz dan menyelaraskan token menggunakan Whisper base multilingual dengan CTranslate2 CPU int8. Empat klip per kelompok, diselingi 300 ms khusus analisis. Teks pengenal independen dicetak dengan awalan ASR. Waktu kata pada `episode/words.json` relatif ke awal klip terpangkas. Jika satu kelompok mencapai 30 detik, kurangi ukuran kelompok dengan mengganti kedua angka 4 pada perulangan terakhir, misalnya menjadi 2.
 4. `scripts/mix.py` membuat trek VO, durasi film, waktu cut dan subtitle. Gambar berganti di tengah jeda ditambah 18 ms lalu dibulatkan ke frame. Subtitle muncul hingga 103 ms lebih awal dan bertahan sampai 240 ms setelah suara, dibatasi durasi gambar. Sorotan berpindah sekitar 31 ms sebelum awal frasa kedua. Kartu akhir mempertahankan teks sampai selesai. Berkas SRT menyimpan teks dan waktu. Warna ditanam melalui lapisan grafis di MP4.
 5. Cek `build/timeline.json`. Kolom first dan limit memuat nomor frame, start dan end mengatur subtitle, mid mengatur sorotan, voice dan last membatasi ucapan. Ubah story.json atau VO bila perlu, lalu buat ulang. Hindari mengoreksi hasil build secara manual.
 
-Untuk Whisper lokal, isi WHISPER_DIR dengan direktori model CTranslate2. OmniVoice memerlukan internet.
+Untuk Whisper lokal, isi WHISPER_DIR dengan direktori model CTranslate2. OmniVoice dan VoxCPM2 memerlukan internet.
 
 ## Musik dan efek
 

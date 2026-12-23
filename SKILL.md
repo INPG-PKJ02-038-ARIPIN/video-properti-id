@@ -1,6 +1,6 @@
 ---
 name: video-properti-id
-description: Buat atau revisi video edukasi properti Indonesia vertikal bergaya OmahKu. Gunakan untuk naskah, prompt foto realistis per subtitle, kloning VO OmniVoice, sinkronisasi Whisper, backsound bersih, efek, React, Remotion, render FFmpeg dan pemeriksaan MP4.
+description: Buat atau revisi video edukasi properti Indonesia vertikal bergaya OmahKu. Gunakan untuk naskah, prompt foto realistis per subtitle, VO OmniVoice, VoxCPM2 atau Supertonic 3, sinkronisasi Whisper, backsound bersih, efek, React, Remotion, render FFmpeg dan pemeriksaan MP4.
 ---
 
 # Produksi video properti Indonesia
@@ -10,7 +10,7 @@ Bekerjalah dari akar salinan proyek. Ikuti arahan terbaru pengguna tentang topik
 ## Sebelum menyunting
 
 1. Baca [panduan instalasi](README.md), [resep produksi](references/produksi.md) dan [panduan teknis](references/teknis.md). Untuk contoh DP, lihat [catatan fakta](references/fakta-dp.md).
-2. Kerjakan satu salinan per episode. Wajib sertakan backsound instrumental. Tanpa musik pilihan pengguna, compose otomatis membuat musik 92 BPM. Jangan menunggu logo atau musik. Baca [Profil suara](README.md#profil-suara). Gunakan profil suara berizin untuk seluruh VO melalui OmniVoice di Hugging Face. Gunakan profil terenkripsi bawaan dan kunci privat yang sudah dikonfigurasi. Jika terkunci, minta pemilik mengatur rahasia di lingkungan agen. Jangan meminta kunci di chat atau mengganti suara diam-diam.
+2. Kerjakan satu salinan per episode. Wajib sertakan backsound instrumental. Tanpa musik pilihan pengguna, compose otomatis membuat musik 92 BPM. Jangan menunggu logo atau musik. Baca [Profil suara](README.md#profil-suara). Gunakan profil suara berizin untuk kedua Space. Pilih mode otomatis dengan urutan OmniVoice, VoxCPM2, lalu Supertonic 3 lokal F3 jika keduanya gagal. Tanpa akses profil, gunakan F3. F3 tidak mengkloning suara. Jangan meminta kunci di chat. Hormati pilihan penyedia khusus pengguna. Jika revisi satu baris gagal karena penyedia, jalankan ulang seluruh episode dengan --all agar suara konsisten. Laporkan penyedia dari `assets/audio/vo/engine.txt` dan sebutkan bila suara bawaan digunakan.
 3. Jalankan `python scripts/assets.py`. Jika ada berkas efek hilang, jalankan `python scripts/assets.py --fetch`. Jaga 40 MP3, Indeks.csv, Dengarkan.html dan README asli. Dengarkan pilihan lewat pemutar lokal. Pakai pustaka ini untuk episode selanjutnya. Jangan campurkan efek secara permanen ke musik acuan.
 4. Catat sumber untuk klaim hukum, pembiayaan dan angka. Bedakan pemeriksaan awal, pemeriksaan resmi dan saran praktis. Periksa lagi keberlakuannya untuk lokasi dan tanggal episode.
 

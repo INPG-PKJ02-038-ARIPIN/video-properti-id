@@ -41,7 +41,15 @@ GitHub menyimpan kode, skenario, foto contoh, font dan 40 efek asli. Logo dan re
 
 ## Profil suara
 
-Perintah voice mengirim rekaman, transkrip referensi dan kalimat baru ke [OmniVoice](https://huggingface.co/spaces/k2-fsa/OmniVoice) dalam mode kloning bahasa Indonesia. Gunakan dengan izin pemilik suara untuk kloning dan pengiriman ke Space. Kuota layanan dapat berubah.
+Jalankan `npm run voice -- --all` untuk menghasilkan satu episode dengan narator yang konsisten. Mode otomatis mencoba penyedia berikut secara berurutan.
+
+1. [OmniVoice](https://huggingface.co/spaces/k2-fsa/OmniVoice) memakai kloning bahasa Indonesia.
+2. [VoxCPM2](https://huggingface.co/spaces/openbmb/VoxCPM-Demo) memakai rekaman dan transkrip yang sama jika OmniVoice gagal.
+3. Supertonic 3 berjalan lokal dengan suara bawaan F3 bahasa Indonesia, tanpa kloning. Model diunduh pada pemakaian pertama. Gunakan `SUPERTONIC_DIR` untuk model lokal yang sudah tersedia.
+
+Kedua Space menerima audio referensi, transkrip dan kalimat yang akan dibaca saat dipanggil. Pastikan izin mencakup kedua layanan. Untuk membatasi ke satu penyedia tanpa fallback, atur `PROPERTI_TTS` ke `omnivoice`, `voxcpm` atau `supertonic`. Contoh tanpa mengirim referensi ke internet adalah `PROPERTI_TTS=supertonic npm run voice -- --all`.
+
+Jika kunci tidak tersedia dan tidak ada profil lokal, mode otomatis langsung memakai F3. Kunci salah atau profil rusak menghentikan proses. Periksa `assets/audio/vo/engine.txt` setelah berhasil. Revisi sebagian mempertahankan penyedia sebelumnya (OmniVoice untuk proyek lama tanpa penanda). Untuk mengizinkan pergantian penyedia, ulangi dengan `--all` lalu jalankan `npm run align`.
 
 Profil bawaan sudah menggabungkan MP3 dan transkrip dalam `assets/voice.enc`. Simpan kunci sekali sebagai rahasia `PROPERTI_VOICE_KEY` di lingkungan agen atau di `~/.config/video-properti-id/voice.key` dengan izin 600. Perintah voice memakainya otomatis jika tidak ada profil lokal. Jangan menaruh kunci dalam repo, log atau instruksi publik.
 

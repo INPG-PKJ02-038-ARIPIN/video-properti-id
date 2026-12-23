@@ -58,7 +58,7 @@ Foto bergerak perlahan dari ukuran awal ke ukuran akhir. Gunakan pembesaran seki
 
 ## 4. Suara Indonesia
 
-Gunakan satu profil OmniVoice dengan audio dan transkrip yang cocok. Jeda VO maksimal 0,2 detik. Sisakan 15% atas dan bawah untuk logo sepanjang video.
+Gunakan satu profil audio dan transkrip untuk OmniVoice lalu VoxCPM2. Bila keduanya gagal, pakai Supertonic 3 F3 untuk seluruh episode. Jeda VO maksimal 0,2 detik. Sisakan 15% atas dan bawah untuk logo sepanjang video.
 
 | Layar | Ucapan untuk model |
 |---|---|
