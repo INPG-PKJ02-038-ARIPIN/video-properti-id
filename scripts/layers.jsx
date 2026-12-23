@@ -24,7 +24,7 @@ function Caption({r,j}){
 }
 function End({r,j}){
  return <div style={{backgroundColor:'white',height:1280,...heavy}}>
-  <img style={{width:720,height:690,objectFit:'contain'}} src={window.brand}/>
+  {window.brand ? <img style={{position:'absolute',left:0,top:220,width:720,height:460,objectFit:'contain'}} src={window.brand}/> : <div style={{...center(385),fontSize:50,color:ink}}>{story.title}</div>}
   <div style={{position:'absolute',top:717,left:-330,width:1380,height:800,background:ink,borderRadius:'50% 50% 0 0 / 155px 155px 0 0'}}/>
   <div style={{...center(785),letterSpacing:-1.4}}>{r.sub.map((q,k)=><div key={k} className="fit" style={{fontSize:45,lineHeight:'56px',color:j===k?sun:cream}}>{q}</div>)}</div>
   <div style={{position:'absolute',bottom:-126,left:-70,borderRadius:'50%',width:860,height:144,background:sun}}/>

@@ -15,7 +15,7 @@ with sync_playwright() as p:
     page.set_content('<style>body{margin:0}</style><div id="root"></div>')
     for name,file,weight in [('title','dmserifdisplay','400'),('caption','manrope','800'),('pen','caveat','700')]:
         page.evaluate('async ([name,url,weight])=>{const font=new FontFace(name,"url("+url+")",{weight});document.fonts.add(await font.load())}',[name,data('assets/fonts/'+file+'.ttf','font/ttf'),weight])
-    page.evaluate('url=>{window.brand=url}',data('assets/brand/brand.png','image/png'))
+    page.evaluate('url=>{window.brand=url}',data('assets/brand/brand.png','image/png') if Path('assets/brand/brand.png').is_file() else None)
     page.add_script_tag(path=str(build/'layers.js'))
     info={}
     for mode in ['head','text','note','end','button']:

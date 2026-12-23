@@ -4,13 +4,13 @@ Skill dan proyek untuk membuat video vertikal edukasi properti Indonesia. Contoh
 
 **[Baca SKILL.md](SKILL.md)** · [Naskah dan prompt per adegan](episode/prompts.txt) · [Contoh SRT](episode/contoh.srt) · [Pustaka efek](assets/efek/) · [Hasil pengujian](references/hasil-qa.json)
 
-Contoh DP memiliki 16 adegan dengan 15 foto AI realistis dan satu kartu penutup. Durasi 52,625 detik pada 24 fps. Jeda maksimum narasi 0,485 detik pada ambang −40 dBFS. Subtitle disorot per baris. Logo asli hanya muncul di penutup.
+Video 1080 × 1920 menyisakan bidang polos 288 piksel di atas dan bawah untuk logo. Jeda narasi maksimal 200 ms pada −40 dBFS. SRT dan laporan lama hanya arsip. Gunakan hasil render ulang untuk durasi terbaru.
 
 ## Pakai dengan Claude, Gemini, Codex atau agen lain
 
 Unduh seluruh direktori, termasuk aset, skrip dan referensi. Buka folder sebagai proyek dan minta agen membaca [SKILL.md](SKILL.md). Berkas CLAUDE.md, GEMINI.md dan AGENTS.md mengarah ke panduan yang sama. Untuk alat yang mendukung format Agent Skills, taruh direktori lengkap dengan nama `video-properti-id` di lokasi skill yang digunakan alat tersebut, misalnya `~/.claude/skills/video-properti-id/` untuk Claude Code. Kerjakan episode di salinan terpisah agar contoh tetap utuh. Pengguna aplikasi percakapan dapat memberikan arsip ini kepada agen yang memiliki terminal dan kemampuan mengolah media.
 
-> Baca SKILL.md dan ikuti konsep OmahKu. Buat episode “Biaya apa saja di luar DP rumah?” Periksa sumber resmi yang relevan, buat foto per subtitle, gunakan musik bersih dan logo asli dari paket privat, lalu render dan uji video. Laporkan jeda VO terpanjang.
+> Baca SKILL.md dan ikuti konsep OmahKu. Buat episode “Biaya apa saja di luar DP rumah?” Periksa sumber resmi yang relevan, buat foto per subtitle, buat backsound otomatis dan sisakan ruang logo, lalu render dan uji video. Laporkan jeda VO terpanjang.
 
 ## Siapkan proyek
 
@@ -27,7 +27,7 @@ python -m playwright install chromium
 python scripts/assets.py
 ```
 
-Jika Chromium sudah tersedia di PATH, instalasi browser Playwright bisa dilewati. Untuk memasukkan biner khusus tetapkan `CHROME_PATH` ke lokasinya. Pada Linux minimal, pasang juga pustaka sistem Chromium. Untuk membuat VO baru atau menyelaraskan ulang, jalankan `python -m pip install -r requirements-voice.txt`. Model diunduh saat pertama dipakai.
+Jika Chromium sudah tersedia di PATH, instalasi browser Playwright bisa dilewati. Untuk memasukkan biner khusus tetapkan `CHROME_PATH` ke lokasinya. Pada Linux minimal, pasang juga pustaka sistem Chromium. Untuk membuat VO baru atau menyelaraskan ulang, jalankan `python -m pip install -r requirements-voice.txt`. Whisper diunduh saat penyelarasan pertama.
 
 ## Masukan pribadi
 
@@ -35,11 +35,19 @@ GitHub menyimpan kode, skenario, foto contoh, font dan 40 efek asli. Logo dan re
 
 | Jalur relatif | Yang diperlukan |
 |---|---|
-| `assets/brand/brand.png` | Kartu merek asli dalam PNG, dipasang proporsional |
-| `assets/audio/music.wav` | Backsound bersih stereo OmahKu 60 detik |
+| `assets/brand/brand.png` | Opsional untuk kartu penutup di tengah |
+| `assets/audio/music.wav` | Opsional untuk mengganti musik otomatis dengan WAV sepanjang episode |
 | `assets/audio/vo/01.wav` sampai `16.wav` | Klip narasi asli untuk mengulang persis waktu contoh, mono PCM 16 bit 44,1 kHz |
 
-Untuk episode baru atau bila WAV narasi belum tersedia, hasilkan lewat Supertonic 3 dan hitung ulang waktu. Pertahankan PNG dan musik asli pada proyek OmahKu. Periksa hak penggunaan setiap aset.
+## Profil suara
+
+Perintah voice mengirim rekaman, transkrip referensi dan kalimat baru ke [OmniVoice](https://huggingface.co/spaces/k2-fsa/OmniVoice) dalam mode kloning bahasa Indonesia. Gunakan dengan izin pemilik suara untuk kloning dan pengiriman ke Space. Kuota layanan dapat berubah.
+
+Profil bawaan sudah menggabungkan MP3 dan transkrip dalam `assets/voice.enc`. Simpan kunci sekali sebagai rahasia `PROPERTI_VOICE_KEY` di lingkungan agen atau di `~/.config/video-properti-id/voice.key` dengan izin 600. Perintah voice memakainya otomatis jika tidak ada profil lokal. Jangan menaruh kunci dalam repo, log atau instruksi publik.
+
+Untuk profil sendiri, jalankan `python scripts/profile.py rekaman.mp3 transkrip.txt`. MP3 dan transkrip tersimpan dalam satu berkas privat `assets/audio/voice.json`. Variabel `PROPERTI_VOICE` bisa menunjuk satu profil untuk beberapa salinan. Jangan bagikan profil mentah di GitHub publik.
+
+Tanpa musik khusus, compose membuat instrumen stereo 92 BPM dengan piano elektrik, bas dan perkusi sepanjang episode. Periksa `build/Music.wav` dan `build/mix.wav`. Selaraskan ulang WAV lama setelah pemangkasan jeda.
 
 ```bash
 # Hanya untuk episode baru atau regenerasi penuh

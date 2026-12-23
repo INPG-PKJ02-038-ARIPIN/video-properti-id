@@ -4,6 +4,8 @@
 
 Untuk episode ini keputusan pembeli ialah apakah ia harus langsung mengirim DP. Bentuk pembuka sebagai ucapan penjual. Tunjukkan reaksi pembeli dan biarkan satu pertanyaan singkat memberi ruang untuk penonton berpikir. Sebutkan manfaat yang jelas, yaitu lima pemeriksaan yang bisa dilakukan sebelum transfer.
 
+Waktu tabel berasal dari render lama. Ikuti build/timeline.json terbaru.
+
 | Waktu gambar dalam detik | Tujuan | Gerak dan suara |
 |---|---|---|
 | 0,000–4,667 | “Transfer DP dulu, ya. Suratnya menyusul.” lalu “Kamu berani?” | Dekati wajah penjual, potong ke reaksi pembeli. Ucapkan tawaran dengan santai dan pertanyaan dengan intonasi naik. |
@@ -12,8 +14,8 @@ Untuk episode ini keputusan pembeli ialah apakah ia harus langsung mengirim DP. 
 | 16,250–22,375 | Letak dan batas | Sudut rendah lalu layar tablet. Pin bereaksi tepat pada area yang disorot. |
 | 22,375–32,208 | Pemeriksaan PPAT | Gambar lebar kantor, berkas dan pertanyaan pembeli. Tahan sesaat setelah “hak tanggungan?”. |
 | 32,208–41,458 | Izin bangunan dan PBB | Susun gambar rencana di depan rumah. Potong ke map pembayaran saat hitungan kelima. |
-| 41,458–49,708 | Risiko penolakan KPR | Sambung pertanyaan di dua gambar dengan jeda 0,25 detik, lalu fokus ke tindakan menulis. |
-| 49,708–52,625 | Ajakan berbagi | Gunakan satu kartu dengan logo asli. Masukkan tombol setelah 0,55 detik, tutup dengan akor akhir. |
+| 41,458–49,708 | Risiko penolakan KPR | Sambung pertanyaan di dua gambar dengan jeda 0,17 detik, lalu fokus ke tindakan menulis. |
+| 49,708–52,625 | Ajakan berbagi | Gunakan kartu judul atau logo opsional di tengah. Masukkan tombol setelah 0,55 detik, tutup dengan akor akhir. |
 
 Untuk video lain, susun alur baru sesuai masalah pembeli. Jangan memaksakan lima poin pada topik yang tidak membutuhkan daftar. Gunakan `step: 0` untuk menonaktifkan indikator pada adegan non-daftar. Jika jumlah butir berubah, ubah jumlah ruas dan titik awal di `scripts/frame.cjs` agar tetap terpusat.
 
@@ -56,7 +58,7 @@ Foto bergerak perlahan dari ukuran awal ke ukuran akhir. Gunakan pembesaran seki
 
 ## 4. Suara Indonesia
 
-Supertonic 3 menggunakan profil F3 dan bahasa id. Pertahankan suara yang sama untuk hook berupa kutipan dan narasi. Gunakan tanda baca untuk membentuk tekanan ucapan. Uji dua atau tiga seed untuk kalimat yang terdengar datar. Di episode ini kecepatan bervariasi dari 0,895 sampai 0,943. Gunakan kata sehari-hari. “Rumah bekas” dipilih setelah pengenalan ucapan berulang kali salah menangkap kata “seken”.
+Gunakan satu profil OmniVoice dengan audio dan transkrip yang cocok. Jeda VO maksimal 0,2 detik. Sisakan 15% atas dan bawah untuk logo sepanjang video.
 
 | Layar | Ucapan untuk model |
 |---|---|
@@ -67,11 +69,11 @@ Supertonic 3 menggunakan profil F3 dan bahasa id. Pertahankan suara yang sama un
 | PBG dan IMB | pe be ge dan i em be |
 | PBB dan KPR | pe be be dan ka pe er |
 
-Simpan ejaan dan kapitalisasi layar di `sub`. Salin cara baca ke `say`. Gunakan Whisper multilingual untuk memeriksa kata dan menemukan awal baris kedua. Mesin pengenal bisa menggabungkan bunyi huruf. Periksa suaranya sebelum mengubah istilah resmi. Jika satu kata tidak jelas, ubah seed atau kecepatan baris tersebut, buat ulang WAV, hitung kembali durasi dan cocokkan penyorotan.
+Simpan ejaan dan kapitalisasi layar di `sub`. Salin cara baca ke `say`. Gunakan Whisper multilingual untuk memeriksa kata dan menemukan awal baris kedua. Mesin pengenal bisa menggabungkan bunyi huruf. Periksa suaranya sebelum mengubah istilah resmi. Jika satu kata tidak jelas, ubah ejaan atau kecepatan baris tersebut, buat ulang WAV, hitung kembali durasi dan cocokkan penyorotan.
 
 ## 5. Musik dan efek
 
-Gunakan salinan persis OmahKu-Musik-Bersih-60s.wav sebagai `assets/audio/music.wav`. Master berasal dari pemisahan instrumental pada video acuan. Pada pengerjaan master sebelumnya, audio stereo dipisahkan dengan model MDX melalui ONNX, sisa vokal ditekan pada pita spektrum yang didominasi ucapan, lalu efek bawaan diganti dengan potongan instrumen pada akor sepadan. Sambungan dihaluskan dengan crossfade. Versi semenit mengulang frasa 13,2 detik dengan silang 105 ms. Gunakan master yang sudah disetujui untuk pekerjaan berikutnya agar tidak menambah artefak pemisahan.
+Compose membuat backsound otomatis bila musik pengguna tidak tersedia. Jaga narasi jelas dan pisahkan musik dari efek.
 
 Putar [Dengarkan.html](../assets/efek/Dengarkan.html) secara lokal. Pilih bunyi pendek untuk perpindahan, kertas atau tombol. Pada contoh DP, 40 sumber MP3 mengisi 18 aksen gabungan. [Daftar pemakaian](pemakaian-efek.json) berisi urutan adegan, ID sumber, waktu masuk absolut dan panjang potongan dalam detik. Penyunting bisa mengganti kelompok atau menghapus aksen tertentu di score.json. Volume efek diatur di mix.py dan trek berdiri sendiri tersedia. Untuk episode baru pilih efek yang mendukung isi, pertahankan semua file sumber untuk pemakaian berikutnya.
 

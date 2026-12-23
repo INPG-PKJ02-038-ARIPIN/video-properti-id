@@ -6,7 +6,8 @@ from math import gcd
 fps=spec['fps']
 v,times,frames=assemble()
 duration=frames/fps
-assert max(b-a for a,b in pauses(v)[2])/S<=.5
+l,r,g=pauses(np.rint(v*32767)/32768)
+if max([l,len(v)-r]+[b-a for a,b in g])>S*.2:raise ValueError('Jeda VO melebihi 200 ms')
 words=json.loads(Path('episode/words.json').read_text(encoding='utf-8'))
 assert len(words)==len(shots)
 def stamp(t):
@@ -30,16 +31,23 @@ for i,(row,tm) in enumerate(zip(shots,times)):
 (BUILD/'subtitle.srt').write_text('\n'.join(srt),encoding='utf-8')
 (BUILD/'timeline.json').write_text(json.dumps(dict(fps=fps,frames=frames,cues=cues),indent=2),encoding='utf-8')
 # Stereo recording, separate from all spot effects. Join into the final chord on the music grid.
-rate,m=wavfile.read('assets/audio/music.wav')
+music=Path('assets/audio/music.wav')
+custom=music.is_file()
+if not custom:
+    import sys
+    subprocess.run([sys.executable,'scripts/music.py',str(duration)],check=True)
+    music=BUILD/'instrumental.wav'
+rate,m=wavfile.read(music)
 m=m.astype(float)/(np.iinfo(m.dtype).max+1.) if m.dtype.kind=='i' else m.astype(float)
 if m.ndim==1:m=np.repeat(m[:,None],2,axis=1)
 if rate!=S:m=resample_poly(m,S//gcd(S,rate),rate//gcd(S,rate),axis=0)
 if len(m)<len(v):raise ValueError('Pilih musik yang cukup panjang atau buat loop seirama dahulu.')
-if spec.get('musicEdit')=='omahku-60' and 51.85<=duration<=54:
+if custom and len(m)>=round(S*60) and spec.get('musicEdit')=='omahku-60' and 51.85<=duration<=54:
     at=round(50.635*S); hop=round(6.6*S); r=round(.05*S)
     w=.5-.5*np.cos(np.linspace(0,np.pi,r)[:,None])
     m=np.concatenate([m[:at],m[at:at+r]*(1-w)+m[at+hop:at+hop+r]*w,m[at+hop+r:]])
 m=m[:len(v)]
+if np.std(m)<1e-7:raise ValueError('Musik kosong')
 m*=.022/(np.std(m)+1e-10)
 m*=np.clip((duration-np.arange(len(v))/S)/.9,0,1)[:,None]
 m[:1800]*=np.linspace(0,1,1800)[:,None]

@@ -17,3 +17,6 @@ out/
 *.wav
 *.zip
 .DS_Store
+
+*.key
+voice.json

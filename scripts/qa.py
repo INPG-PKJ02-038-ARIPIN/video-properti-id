@@ -24,7 +24,9 @@ rate,y=wavfile.read(BUILD/'VO.wav')
 assert rate==S and y.ndim==1 and abs(len(y)-round(n*S/fps))<2
 l,r,g=pauses(y.astype(float)/32768)
 longest=max([l,len(y)-r]+[b-a for a,b in g])/S
-assert longest<=.5, longest
+assert longest<=.2, longest
+sr,music=wavfile.read(BUILD/'Music.wav')
+assert sr==S and len(music)==len(y) and np.std(music)>10, 'Musik hilang atau senyap'
 def sec(s):
     h,m,t,ms=map(int,re.split('[:,]',s))
     return h*3600+m*60+t+ms/1000
@@ -48,6 +50,9 @@ pick=sorted(set(samples+[0,cut-1,cut,n-1]+[k for _,u in shifts for k in [u-1,u]]
 sel="select='"+"+".join(f"eq(n,{x})" for x in pick)+"',scale=360:640:flags=area"
 raw=ff(['-an','-vf',sel,'-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo'])
 frames=dict(zip(pick,np.frombuffer(raw,np.uint8).reshape(len(pick),640,360,3)))
+for img in frames.values():
+    for band in (img[:94],img[-94:]):
+        assert np.std(band.astype(float),axis=(0,1)).max()<3, 'Area logo terisi'
 grid=Image.new('RGB',(4*216,math.ceil((len(samples)+4)/4)*384))
 for j,k in enumerate(samples+[0,cut-1,cut,n-1]):
     grid.paste(Image.fromarray(frames[k]).resize((216,384),Image.Resampling.LANCZOS),(j%4*216,j//4*384))
@@ -55,7 +60,7 @@ grid.save(BUILD/'qa.jpg',quality=94)
 for i,u in shifts:
     centers=[]
     for img in [frames[u-1],frames[u]]:
-        R,G,B=(img[385:455] if i==len(c)-1 else img[452:510]).transpose(2,0,1)
+        R,G,B=(img[385:455] if i==len(c)-1 else img[414:469]).transpose(2,0,1)
         ix=np.where((R>185)&(G>145)&(B<146))[0]
         assert len(ix)>4, ('missing highlight',i+1,u)
         centers.append(np.median(ix))

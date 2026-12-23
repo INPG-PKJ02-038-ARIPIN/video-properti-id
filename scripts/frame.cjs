@@ -37,7 +37,11 @@ function makeDraw(canvas,assets,makeCanvas){
    const p=clamp((f-c.first)/Math.max(1,c.limit-c.first-1))
    const j=c.mid!=null&&t>=c.mid?1:0
    g.save();g.scale(1.5,1.5);g.lineCap='round';g.lineJoin='round'
+   // Keep exactly 288 physical pixels clear at either edge of a 1920px frame.
+   g.fillStyle='#001f1b';g.fillRect(0,0,720,1280)
+   g.beginPath();g.rect(0,192,720,896);g.clip()
    if(r.image==='end'){
+     g.fillStyle='white';g.fillRect(0,192,720,896)
      layer('e'+j)
      if(u>.55)guard(()=>{const z=spring({frame:(u-.55)*fps,fps,config:{damping:18,stiffness:170}})
        g.translate(360,989);g.scale(z,z);g.translate(-360,-989);layer('btn',938)})
@@ -58,11 +62,11 @@ function makeDraw(canvas,assets,makeCanvas){
       g.fillStyle=sun;g.fill();g.strokeStyle=cream;g.lineWidth=2;g.stroke();circle(0,-43,11,green)
     }
    })
-   g.drawImage(r.light?light:dark,0,0,720,(r.light?720:736)/1.5)
-   g.drawImage(bottom,0,740,720,540)
+   g.drawImage(r.light?light:dark,0,192,720,(r.light?720:736)/1.5)
+   g.drawImage(bottom,0,620,720,468)
    const k=rise(i?u+.046:.55,.31)
-   guard(()=>{g.globalAlpha=k;layer('h'+i,(1-k)*21)})
-   const low=r.title[1]?287:212
+   guard(()=>{g.translate(54,154);g.scale(.85,.85);g.globalAlpha=k;layer('h'+i,(1-k)*21)})
+   const low=154+.85*(r.title[1]?287:212)
    underline(low,rise(u-.24,.56),r.light?rustColor():sun)
    if(r.note){
      const v=rise(u-.68,.34)
@@ -70,15 +74,15 @@ function makeDraw(canvas,assets,makeCanvas){
    }
    if(t>=c.start&&t<c.end)guard(()=>{
       g.globalAlpha=Math.min(rise(t-c.start+.046,.13),rise(c.end-t,.094))
-      layer('s'+i+'_'+j,884)
+      layer('s'+i+'_'+j,803)
    })
    if(r.step){
      for(let m=0;m<5;m++){
-      g.beginPath();g.moveTo(268+m*40,1055);g.lineTo(292+m*40,1055);g.lineWidth=5
+      g.beginPath();g.moveTo(268+m*40,975);g.lineTo(292+m*40,975);g.lineWidth=5
       g.strokeStyle=m<r.step?sun:'rgba(255,248,226,0.32)';g.stroke()
      }
    }
-   if(r.label){g.fillStyle='#fff8e2';g.font='22px labels';g.textAlign='center';g.fillText(r.label,360,1110)}
+   if(r.label){g.fillStyle='#fff8e2';g.font='22px labels';g.textAlign='center';g.fillText(r.label,360,1027)}
    const dist=Math.min(r.flash?f-c.first:40,shots[i+1]?.flash?c.limit-f:40)
    if(dist<4){g.globalAlpha=.45*(1-dist/4)**2;g.fillStyle='#fff5da';g.fillRect(0,0,720,1280)}
    g.restore()

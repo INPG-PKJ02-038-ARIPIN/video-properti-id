@@ -29,9 +29,9 @@ def clip(i):
     x=np.tanh(lo+hi*uniform_filter1d(np.minimum(1.,(.207/env)**.84),441))*.97
     l,r,gaps=pauses(x)
     for a,b in reversed(gaps):
-        if b-a>int(S*.485):
-            d=(b-a)-round(S*.46)
-            p=a+int(S*.22)
+        if b-a>int(S*.19):
+            d=(b-a)-round(S*.17)
+            p=a+int(S*.075)
             fade=np.linspace(0,1,440)
             x=np.r_[x[:p],x[p:p+440]*(1-fade)+x[p+d:p+d+440]*fade,x[p+d+440:]]
     l,r,_=pauses(x)
@@ -43,21 +43,20 @@ def assemble():
     gaps=[]; segments=[]; pos=0
     for i,row in enumerate(shots):
         x=clip(i)
-        d=.19 if not i else float(row.get('pause',.465))
-        assert .17<=d<=.49
+        d=.15 if not i else min(.19,max(.13,float(row.get('pause',.17))))
         z=np.zeros(round(S*(d-(.13 if i else .05))))
         pos+=len(z)
         segments.extend([z,x])
         gaps.append(dict(origin=float(pos/S),start=float(pos/S+.05),last=float((pos+len(x))/S-.08)))
         pos+=len(x)
-    frames=int(np.ceil((pos/S+.32)*spec['fps']))
-    if frames/spec['fps']-gaps[-1]['last']>.495:frames-=1
+    frames=int(np.ceil((pos/S+.035)*spec['fps']))
+
     voiced=np.concatenate(segments)
     out=np.pad(voiced,(0,round(frames*S/spec['fps'])-pos))
     return out,gaps,frames
 if __name__=='__main__':
     y,c,f=assemble()
     wavfile.write(BUILD/'VO.wav',S,np.rint(y*32767).astype('int16'))
-    print('seconds',f/spec['fps'],'max gap',max(b-a for a,b in pauses(y)[2])/S)
+    print('seconds',f/spec['fps'],'max gap',max([0]+[b-a for a,b in pauses(y)[2]])/S)
     for i,g in enumerate(c):
         print(i+1,'%.3f to %.3f'%(g['start'],g['last']),[(round(a/S,2),round(b/S,2)) for a,b in pauses(clip(i))[2]])
