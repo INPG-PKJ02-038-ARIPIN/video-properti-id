@@ -1,4 +1,5 @@
 """Generate Indonesian narration with episode-wide fallback."""
+import shutil
 import base64, hashlib, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def reference():
         raise ValueError('Audio dan transkrip referensi tidak cocok.')
     return audio,text
 
-ENGINES=('omnivoice','voxcpm','supertonic')
+ENGINES=('omnivoice','voxcpm','pocket','supertonic')
 SPACES={'omnivoice':'https://k2-fsa-omnivoice.hf.space/',
         'voxcpm':'https://openbmb-voxcpm-demo.hf.space/'}
 
@@ -53,6 +54,23 @@ def remote(engine,tmp,pair):
         return wav
     return synth
 
+def pocket(tmp,pair):
+    # Indonesian 6-layer model by anak10thn (CC BY 4.0).
+    exe=shutil.which('pocket-tts')
+    if not exe:raise FileNotFoundError('pip install pocket-tts')
+    config='hf://anak10thn/pocket-tts-indonesian/indonesian_6l.yaml@17257664e384561c957b02ac92edd1a24807f0e5'
+    audio,_=pair  # reference() verified the audio and transcript together
+    ref=tmp/'voice.wav'
+    subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-t','10','-ar','24000','-ac','1',str(ref)],
+                   input=audio,check=True)
+    def synth(row,i):
+        wav=tmp/f'pocket-{i}.wav'
+        subprocess.run([exe,'generate','--config',config,'--voice',str(ref),
+                        '--text',' '.join(row['say']),'--eos-threshold','-6.0',
+                        '--output-path',str(wav)],check=True,timeout=600)
+        return wav
+    return synth
+
 def local(tmp):
     import numpy as np
     from scipy.io import wavfile
@@ -73,7 +91,7 @@ def local(tmp):
 def generate(folder,shots,wanted,engines):
     import wave
     try:
-        pair=reference() if any(e in SPACES for e in engines) else None
+        pair=reference() if any(e!='supertonic' for e in engines) else None
     except PermissionError:
         if 'supertonic' not in engines:raise
         print('Profil terkunci. Beralih ke suara lokal F3.',flush=True)
@@ -84,7 +102,7 @@ def generate(folder,shots,wanted,engines):
         with tempfile.TemporaryDirectory(dir=folder) as directory:
             tmp=Path(directory)
             try:
-                synth=local(tmp) if engine=='supertonic' else remote(engine,tmp,pair)
+                synth=local(tmp) if engine=='supertonic' else pocket(tmp,pair) if engine=='pocket' else remote(engine,tmp,pair)
                 for i in sorted(wanted):
                     wav=synth(shots[i-1],i)
                     out=tmp/f'{i:02d}.wav'

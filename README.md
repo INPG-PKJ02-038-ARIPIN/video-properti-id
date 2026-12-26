@@ -45,9 +45,10 @@ Jalankan `npm run voice -- --all` untuk menghasilkan satu episode dengan narator
 
 1. [OmniVoice](https://huggingface.co/spaces/k2-fsa/OmniVoice) memakai kloning bahasa Indonesia.
 2. [VoxCPM2](https://huggingface.co/spaces/openbmb/VoxCPM-Demo) memakai rekaman dan transkrip yang sama jika OmniVoice gagal.
-3. Supertonic 3 berjalan lokal dengan suara bawaan F3 bahasa Indonesia, tanpa kloning. Model diunduh pada pemakaian pertama. Gunakan `SUPERTONIC_DIR` untuk model lokal yang sudah tersedia.
+3. [Pocket TTS Indonesia 6L](https://huggingface.co/anak10thn/pocket-tts-indonesian) karya anak10thn ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) mendukung kloning lokal di CPU. Instal opsional dengan `pip install pocket-tts` pada lingkungan yang sama. Pilih `PROPERTI_TTS=pocket` agar audio tidak diunggah ke Space. Model diunduh pertama kali. Profil diperiksa sebagai satu pasangan dan mesin memakai sepuluh detik pertama audio. Perintah ini memerlukan FFmpeg dan profil berizin.
+4. Supertonic 3 berjalan lokal dengan suara bawaan F3 bahasa Indonesia, tanpa kloning. Model diunduh pada pemakaian pertama. Gunakan `SUPERTONIC_DIR` untuk model lokal yang sudah tersedia.
 
-Kedua Space menerima audio referensi, transkrip dan kalimat yang akan dibaca saat dipanggil. Pastikan izin mencakup kedua layanan. Untuk membatasi ke satu penyedia tanpa fallback, atur `PROPERTI_TTS` ke `omnivoice`, `voxcpm` atau `supertonic`. Contoh tanpa mengirim referensi ke internet adalah `PROPERTI_TTS=supertonic npm run voice -- --all`.
+Kedua Space menerima audio referensi, transkrip dan kalimat yang akan dibaca saat dipanggil. Pastikan izin mencakup kedua layanan. Untuk membatasi ke satu penyedia tanpa fallback, atur `PROPERTI_TTS` ke `omnivoice`, `voxcpm`, `pocket` atau `supertonic`. Contoh tanpa mengirim referensi ke internet adalah `PROPERTI_TTS=supertonic npm run voice -- --all`.
 
 Jika kunci tidak tersedia dan tidak ada profil lokal, mode otomatis langsung memakai F3. Kunci salah atau profil rusak menghentikan proses. Periksa `assets/audio/vo/engine.txt` setelah berhasil. Revisi sebagian mempertahankan penyedia sebelumnya (OmniVoice untuk proyek lama tanpa penanda). Untuk mengizinkan pergantian penyedia, ulangi dengan `--all` lalu jalankan `npm run align`.
 
